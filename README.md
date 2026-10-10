@@ -10,15 +10,15 @@ Agents that don't quit on you — fixes rate-limit blocks, memory blowups, endle
 
 ![Unstuck demo: before gets stuck, after stays unstuck](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/assets/demo.svg)
 
-## Shipped apps (all live)
+## Shipped apps (all live, all on Product Hunt except LeadFlow)
 
-| App | What it does | Try it |
-| --- | --- | --- |
-| [TailorFit.ai](https://github.com/Rudra-Attri-Pandey/tailorfit-ai) | Resume → ATS score, keyword gaps, tailored cover letters | [Live app](https://03resumetailortool.vercel.app) |
-| [SetFlow.ai](https://github.com/Rudra-Attri-Pandey/setflow-ai) | AI appointment setter: qualifies leads, books meetings | [Live app](https://01aiappointmentsetter.vercel.app) |
-| [Nexis Insights](https://github.com/Rudra-Attri-Pandey/nexis-insights) | Review sentiment + price intelligence across retailers | [Live app](https://02productfeedbackanalyzer.vercel.app) |
-| [LeadFlow 360 AI](https://github.com/Rudra-Attri-Pandey/leadflow-360-ai) | Lead scoring + CRM pipeline suite (tested, stress-tested) | [Repo](https://github.com/Rudra-Attri-Pandey/leadflow-360-ai) |
-| [DocuForge AI](https://github.com/Rudra-Attri-Pandey/auto-docs-generator) | Code → docs, tests & diagrams | [Featured on Product Hunt](https://www.producthunt.com/products/docuforge-ai) |
+| App | What it does | Live | Product Hunt |
+| --- | --- | --- | --- |
+| [TailorFit.ai](https://github.com/Rudra-Attri-Pandey/tailorfit-ai) | Resume → ATS score, keyword gaps, tailored cover letters | [Live app](https://03resumetailortool.vercel.app) | [PH](https://www.producthunt.com/products/tailorfit-ai-resume-ats-optimizer) |
+| [SetFlow.ai](https://github.com/Rudra-Attri-Pandey/setflow-ai) | AI appointment setter: qualifies leads, books meetings | [Live app](https://01aiappointmentsetter.vercel.app) | [PH](https://www.producthunt.com/products/setflow-ai) |
+| [Nexis Insights](https://github.com/Rudra-Attri-Pandey/nexis-insights) | Review sentiment + price intelligence across retailers | [Live app](https://02productfeedbackanalyzer.vercel.app) | [PH](https://www.producthunt.com/products/nexis-insights) |
+| [LeadFlow 360 AI](https://github.com/Rudra-Attri-Pandey/leadflow-360-ai) | Lead scoring + CRM pipeline suite (tested, stress-tested) | [Repo](https://github.com/Rudra-Attri-Pandey/leadflow-360-ai) | — |
+| [DocuForge AI](https://github.com/Rudra-Attri-Pandey/auto-docs-generator) | Code → docs, tests & diagrams | [Repo](https://github.com/Rudra-Attri-Pandey/auto-docs-generator) | [Featured on PH](https://www.producthunt.com/products/docuforge-ai) |
 
 Also building in hardware: gesture-controlled assistive care station (Arduino + Flask) and an edge-native communicator for the Arduino Physical AI Challenge India 2026.
 
