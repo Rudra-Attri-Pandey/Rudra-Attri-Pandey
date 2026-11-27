@@ -1,34 +1,61 @@
-# VoidReformer — shaping order from the void through code.
+# VoidReformer
 
-Aspiring developer from **Purulia, India**, exploring **systems, logic, and creativity**. I learn by shipping: everything below is deployed and usable, constantly evolving.
+**I ship small AI products end-to-end — idea to deployed app, solo, no cloud bill.**
 
-## Flagship: [Unstuck](https://github.com/Rudra-Attri-Pandey/unstuck)
+Eleven apps are live right now. All free to use, all open source. Most run Express + SQLite WASM on serverless functions, which is why the entire fleet costs nothing to keep up.
 
-![tests](https://github.com/Rudra-Attri-Pandey/unstuck/actions/workflows/tests.yml/badge.svg)
+[Live apps](#live-apps) · [How it's built](#how-its-built) · [Flagship](#flagship-unstuck) · [Hardware](#also-building-hardware)
 
-Agents that don't quit on you — fixes rate-limit blocks, memory blowups, endless loops, and broken files. Free, open-source, stdlib-only Python with green CI.
+## Live apps
+
+| App | What it does | Try it |
+| --- | --- | --- |
+| **[SetFlow](https://github.com/Rudra-Attri-Pandey/setflow-ai)** | AI appointment setter — qualifies inbound leads and books meetings in chat | [Live](https://01aiappointmentsetter.vercel.app) |
+| **[LeadFlow 360](https://github.com/Rudra-Attri-Pandey/leadflow-360-ai)** | Lead scoring and WhatsApp pipeline with a 128-dimension intent score | [Live](https://05leadflow360ai.vercel.app) |
+| **[Nexis Insights](https://github.com/Rudra-Attri-Pandey/nexis-insights)** | Product feedback → sentiment, themes and price intelligence | [Live](https://02productfeedbackanalyzer.vercel.app) |
+| **[TailorFit](https://github.com/Rudra-Attri-Pandey/tailorfit-ai)** | Rewrites a resume against a job post, ATS-first | [Live](https://03resumetailortool.vercel.app) |
+| **[DocuForge](https://github.com/Rudra-Attri-Pandey/auto-docs-generator)** | Codebase documentation with generated Mermaid flowcharts | [Live](https://04autodocsgenerator.vercel.app) |
+| **[Shorts Creator](https://github.com/Rudra-Attri-Pandey/ai-shorts-creator)** | Finds the viral moments inside long videos | [Live](https://ai-shorts-creator-three.vercel.app) |
+| **[YouTube Decoder](https://github.com/Rudra-Attri-Pandey/youtube-decoder)** | Transcripts and structured insights, exportable as CSV, MD or JSON | [Live](https://youtube-decoder.vercel.app) |
+| **[Post Generator](https://github.com/Rudra-Attri-Pandey/all-in-post-generator)** | One brief in, platform-native captions out | [Live](https://all-in-post-generator.vercel.app) |
+| **[LogIt](https://github.com/Rudra-Attri-Pandey/logit-ai)** | Habits, sleep and workouts logged from plain language | [Live](https://logit-ai-rho.vercel.app) |
+| **[SubSlash](https://github.com/Rudra-Attri-Pandey/subslash)** | Finds recurring charges in a statement and helps cancel them | [Live](https://subslash-two.vercel.app) |
+| **[GuestPass QR](https://github.com/Rudra-Attri-Pandey/guestpass-qr)** | Visitor check-in with real QR passes and a JSON ledger | [Live](https://guestpass-qr.vercel.app) |
+
+Four of these are on Product Hunt: [TailorFit](https://www.producthunt.com/products/tailorfit-ai-resume-ats-optimizer), [SetFlow](https://www.producthunt.com/products/setflow-ai), [Nexis Insights](https://www.producthunt.com/products/nexis-insights), [DocuForge](https://www.producthunt.com/products/docuforge-ai).
+
+**Parked on purpose:** [EventRadar](https://github.com/Rudra-Attri-Pandey/eventradar) — built and deployed, not promoted. Shipping something is not the same as standing behind it.
+
+## How it's built
+
+- **One function per app on Vercel Hobby.** No containers, no orchestration, no idle spend.
+- **SQLite compiled to WASM.** State travels with the function bundle, so there is no database bill and no cold-start TCP handshake.
+- **NVIDIA Nemotron** for generation, streamed through the same serverless route.
+- **Zero managed services.** Every dependency that would have charged monthly was replaced with something that compiles or runs in-process.
+
+The constraint is the design: if a component can't be free and stateless, it doesn't go in.
+
+## Flagship: Unstuck
+
+[![tests](https://github.com/Rudra-Attri-Pandey/unstuck/actions/workflows/tests.yml/badge.svg)](https://github.com/Rudra-Attri-Pandey/unstuck)
+
+Agents that don't quit. Unstuck handles the four ways an AI coding run dies — rate-limit blocks, memory blowups, endless loops, corrupted files — in stdlib-only Python with green CI.
 
 ![Unstuck demo: before gets stuck, after stays unstuck](https://raw.githubusercontent.com/Rudra-Attri-Pandey/unstuck/main/assets/demo.svg)
 
-## Shipped apps (all live, all on Product Hunt except LeadFlow)
+## Also building hardware
 
-| App | What it does | Live | Product Hunt |
-| --- | --- | --- | --- |
-| [TailorFit.ai](https://github.com/Rudra-Attri-Pandey/tailorfit-ai) | Resume → ATS score, keyword gaps, tailored cover letters | [Live app](https://03resumetailortool.vercel.app) | [PH](https://www.producthunt.com/products/tailorfit-ai-resume-ats-optimizer) |
-| [SetFlow.ai](https://github.com/Rudra-Attri-Pandey/setflow-ai) | AI appointment setter: qualifies leads, books meetings | [Live app](https://01aiappointmentsetter.vercel.app) | [PH](https://www.producthunt.com/products/setflow-ai) |
-| [Nexis Insights](https://github.com/Rudra-Attri-Pandey/nexis-insights) | Review sentiment + price intelligence across retailers | [Live app](https://02productfeedbackanalyzer.vercel.app) | [PH](https://www.producthunt.com/products/nexis-insights) |
-| [LeadFlow 360 AI](https://github.com/Rudra-Attri-Pandey/leadflow-360-ai) | Lead scoring + CRM pipeline suite (tested, stress-tested) | [Repo](https://github.com/Rudra-Attri-Pandey/leadflow-360-ai) | — |
-| [DocuForge AI](https://github.com/Rudra-Attri-Pandey/auto-docs-generator) | Code → docs, tests & diagrams | [Repo](https://github.com/Rudra-Attri-Pandey/auto-docs-generator) | [Featured on PH](https://www.producthunt.com/products/docuforge-ai) |
+**[NeuroSign HMI](https://github.com/Rudra-Attri-Pandey/NeuroSign-HMI)** — an edge-native, multi-modal assistive communicator with smart environment control. Arduino + Flask, built for the Arduino Physical AI Challenge India 2026.
 
-Also building in hardware: gesture-controlled assistive care station (Arduino + Flask) and an edge-native communicator for the Arduino Physical AI Challenge India 2026.
+**[Thermos](https://github.com/Rudra-Attri-Pandey/Thermos)** — hyperlocal urban heat and navigation OS: agentic routing over FortyGuard heat data and NVIDIA NIM.
 
 ## Right now
 
-- Hardening AI coding agents so runs finish instead of stalling (Unstuck).
-- Learning in public: every experiment ships with a README, a demo, and tests.
+- Writing up the decisions behind this fleet — starting with running SQLite in a serverless function and why I deleted a monitoring dependency that was wedging my own event loop.
+- Improving Unstuck until long agent runs finish instead of stalling.
 
 ## Reach me
 
-Open an issue on any repo or start a [Discussion](https://github.com/Rudra-Attri-Pandey/unstuck/discussions) — I reply to builders.
+Open an issue on any repo, or start a [Discussion](https://github.com/Rudra-Attri-Pandey/unstuck/discussions). I reply to builders.
 
 ![Rudra's GitHub stats](https://github-readme-stats.vercel.app/api?username=Rudra-Attri-Pandey&show_icons=true&hide_border=true)
