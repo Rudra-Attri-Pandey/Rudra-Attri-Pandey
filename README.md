@@ -2,7 +2,7 @@
 
 **I ship small AI products end-to-end — idea to deployed app, solo, no cloud bill.**
 
-Eleven apps are live right now. All free to use, all open source. Most run Express + SQLite WASM on serverless functions, which is why the entire fleet costs nothing to keep up.
+Eleven apps are live right now. All free to use, all open source. They run on serverless functions with no managed database behind them, which is why the entire fleet costs nothing to keep up.
 
 [Live apps](#live-apps) · [How it's built](#how-its-built) · [Flagship](#flagship-unstuck) · [Hardware](#also-building-hardware)
 
@@ -29,7 +29,7 @@ Four of these are on Product Hunt: [TailorFit](https://www.producthunt.com/produ
 ## How it's built
 
 - **One function per app on Vercel Hobby.** No containers, no orchestration, no idle spend.
-- **SQLite compiled to WASM.** State travels with the function bundle, so there is no database bill and no cold-start TCP handshake.
+- **No managed database.** Five apps run SQLite compiled to WebAssembly (sql.js) with the database file in /tmp; the rest keep a JSON ledger. Neither bills, and neither adds a cold-start TCP handshake.
 - **NVIDIA Nemotron** for generation, streamed through the same serverless route.
 - **Zero managed services.** Every dependency that would have charged monthly was replaced with something that compiles or runs in-process.
 
