@@ -86,19 +86,13 @@ These are experimental application blueprints. AI availability and persistence d
 
 ## How it's built
 
-![SQLite](https://img.shields.io/badge/SQLite-003B57?style=flat-square&logo=sqlite&logoColor=white)
-![WebAssembly](https://img.shields.io/badge/WebAssembly-654FF0?style=flat-square&logo=webassembly&logoColor=white)
-![Express](https://img.shields.io/badge/Express.js-181717?style=flat-square&logo=express)
-![Nemotron](https://img.shields.io/badge/NVIDIA_Nemotron-76B900?style=flat-square&logo=nvidia&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel)
+**11 apps. One independent builder. A zero-cost infrastructure target.** The fleet is deployed on Vercel Hobby, with Express.js handling APIs and application logic inside serverless functions. No dedicated servers to maintain, no Redis cluster to provision, and no always-on database required for the baseline architecture.
 
-- **SQLite WASM (sql.js):** embedded relational processing, including browser-side use where appropriate.
-- **SQLite WASM on serverless:** run SQL in-process without a managed database connection. Temporary filesystem storage is ephemeral and is not durable across instances or restarts.
-- **Express.js:** lightweight API endpoints, validation and application logic.
-- **NVIDIA Nemotron:** generation and structured AI tasks in selected applications; other projects support Gemini or keyless fallback modes.
-- **Vercel:** low-overhead deployment for prototypes. Some applications also support JSON ledgers or optional external persistence.
+The key architectural choice is **SQLite compiled to WebAssembly through sql.js**. Where used, SQL runs directly inside the application process rather than over a network connection to a managed database. Other apps use lightweight JSON storage. Temporary serverless storage is ephemeral by design; workloads that require durable records need a separate persistence strategy.
 
-The engineering goal: minimize unnecessary infrastructure while remaining explicit about trade-offs. See individual repositories for implementation details.
+For intelligence, selected apps use **NVIDIA Nemotron 3 Ultra 550B**, while others support alternative providers or keyless fallback modes. The aim is to keep AI integration modular, avoid unnecessary infrastructure, and make each application useful without pretending every feature needs a large language model.
+
+**The constraint is the architecture: if it can't be free and stateless, it doesn't go into the default stack.** Every dependency has to earn its place. Free-tier limits and optional external persistence are explicit trade-offs, not hidden costs. Build lean, deploy simply, and add complexity only when the problem genuinely demands it.
 
 ## Right now
 
