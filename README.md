@@ -2,6 +2,8 @@
 
 I build under **Void Reformer**, focusing on reliable AI agents and small web apps that automate practical workflows.
 
+[View my portfolio](https://void-reformer-portfolio.vercel.app/) · [Explore all 11 apps](https://void-reformer-portfolio.vercel.app/apps)
+
 ## Flagship · Unstuck
 
 [Unstuck](https://github.com/Rudra-Attri-Pandey/unstuck) is a standard-library Python toolkit for keeping agent runs predictable. It distinguishes stalled loops from productive repetition, enforces run budgets, pauses retries when a write may already have succeeded, and verifies completion before reporting success. It also keeps required task context through compaction and checks for intervening file edits before rollback.
